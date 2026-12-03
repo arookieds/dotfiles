@@ -1,0 +1,246 @@
+# rift config, adapted from ~/.config/aerospace/aerospace.toml (2026-12-01).
+# Every option with its default: /opt/homebrew/opt/rift/share/rift/rift.default.toml
+#
+# rift counts workspaces from 0: index 0 is workspace "1", index 11 is workspace "12".
+# In [keys], Meta is Cmd.
+
+[settings]
+animate = false
+
+# Manage every macOS Space from the start, as AeroSpace did. rift's own default leaves
+# them unmanaged until toggle_space_activated.
+default_disable = false
+
+# AeroSpace never focused the window under the mouse.
+focus_follows_mouse = false
+# AeroSpace: on-focused-monitor-changed = move-mouse monitor-lazy-center.
+# rift has no monitor-only form: the mouse moves to every newly focused window.
+mouse_follows_focus = true
+mouse_hides_on_focus = false
+
+# Follow an activated app (Cmd-Tab, Dock, notification) to its workspace, as AeroSpace
+# did. To stop one app from pulling focus, add its bundle id to auto_focus_blacklist.
+auto_switch_workspace_on_activation = true
+auto_focus_blacklist = []
+
+# AeroSpace exec-on-workspace-change: tell sketchybar when the workspace or the focused
+# window changes; its plugin (sketchybar/plugins/rift.sh) asks rift which workspace has focus.
+# rift runs these once at start, without a shell; restart rift after changing them.
+run_on_start = [
+  "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed'",
+  "/opt/homebrew/bin/rift-cli subscribe cli --event focused_window_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed'",
+]
+
+hot_reload = true
+
+[settings.layout]
+# AeroSpace tiles: i3-like containers
+mode = "traditional"
+
+[settings.layout.stack]
+# AeroSpace accordion-padding = 30
+stack_offset = 30.0
+
+[settings.layout.gaps.outer]
+top = 45
+left = 20
+bottom = 20
+right = 20
+
+[settings.layout.gaps.inner]
+horizontal = 10
+vertical = 10
+
+[settings.ui.menu_bar]
+# sketchybar shows the workspaces
+enabled = false
+
+[settings.gestures]
+enabled = false
+
+[virtual_workspaces]
+enabled = true
+# AeroSpace workspaces are global, each one kept on its monitor.
+mode = "global"
+default_workspace_count = 12
+workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+auto_assign_windows = true
+preserve_focus_per_workspace = true
+workspace_auto_back_and_forth = false
+
+# AeroSpace workspace-to-monitor-force-assignment: the first connected display wins.
+# rift matches exact display names. S6-R and S6-L are copied from AeroSpace, where they
+# were patterns.
+workspace_rules = [
+  { workspace = 0, display = "VG34VQL3A" },
+  { workspace = 1, display = "VG34VQL3A" },
+  { workspace = 2, display = "VG34VQL3A" },
+  { workspace = 3, display = ["VG34VQL3A", "S6-R"] },
+  { workspace = 4, display = ["VG34VQL3A", "S6-R"] },
+  { workspace = 5, display = ["VG34VQL3A", "S6-R"] },
+  { workspace = 6, display = ["VG34VQL3A", "S6-R"] },
+  { workspace = 7, display = ["VG34VQL3A", "S6-R"] },
+  { workspace = 8, display = ["VG34VQL3A", "S6-R"] },
+  { workspace = 9, display = ["Odyssey G5", "S6-L"] },
+  { workspace = 10, display = ["Odyssey G5", "S6-L"] },
+  { workspace = 11, display = ["Odyssey G5", "S6-L"] },
+]
+
+# AeroSpace on-window-detected. Installed apps match by bundle id, the rest by app name.
+# Every rule has one match field, so when several match, the first in this list wins.
+app_rules = [
+  # Floating
+  { app_name = "Telegram", floating = true },
+  { app_name = "Camera", floating = true },
+  { app_id = "com.apple.Preview", floating = true },
+
+  # 1: terminal
+  { app_id = "com.mitchellh.ghostty", workspace = 0 },
+
+  # 2: programming tools (DBeaver and DbGate go to 3, as in AeroSpace)
+  { app_name = "PyCharm", workspace = 1 },
+  { app_name = "DataGrip", workspace = 1 },
+  { app_id = "org.jkiss.dbeaver.core.product", workspace = 2 },
+  { app_name = "DbGate", workspace = 2 },
+  { app_name = "Antigravity", workspace = 1 },
+  { app_id = "dev.zed.Zed", workspace = 1 },
+
+  # 3: notes
+  { app_id = "net.cozic.joplin-desktop", workspace = 2 },
+  # Must come before "notion": in AeroSpace that rule came first and took these windows.
+  { title_regex = "(?i)notion calendar", workspace = 8 },
+  { title_regex = "(?i)notion", workspace = 2 },
+
+  # 4: browsers (actions)
+  { app_id = "org.mozilla.firefox", workspace = 3 },
+  { app_id = "org.mozilla.firefoxdeveloperedition", workspace = 3 },
+  { app_name = "Tor Browser", workspace = 3 },
+
+  # 5: communications
+  { app_id = "com.tinyspeck.slackmacgap", workspace = 4 },
+  { app_id = "net.whatsapp.WhatsApp", workspace = 4 },
+  { app_id = "so.circle.circle", workspace = 4 },
+
+  # 6: files
+  { app_id = "com.apple.finder", workspace = 5 },
+  { app_id = "ch.sudo.cyberduck", workspace = 5 },
+
+  # 7: entertainment
+  { app_name = "Spotify", workspace = 6 },
+  { app_id = "org.videolan.vlc", workspace = 6 },
+  { app_id = "org.m0k.transmission", workspace = 6 },
+
+  # 8: desktop tools
+  { app_id = "com.apple.systempreferences", workspace = 7 },
+  { app_name = "Podman", workspace = 7 },
+  { app_id = "com.apple.weather", workspace = 7 },
+  { app_id = "com.nordsec.nordpass", workspace = 7 },
+  { app_id = "com.nordvpn.macos", workspace = 7 },
+
+  # 9: management
+  { app_id = "com.apple.mail", workspace = 8 },
+  { app_id = "org.mozilla.thunderbird", workspace = 8 },
+  { app_id = "com.apple.iCal", workspace = 8 },
+
+  # 10: browsers (reading)
+  { app_name = "Comet", workspace = 9 },
+
+  # 11
+  { app_id = "com.google.Chrome", workspace = 10 },
+  { app_id = "com.apple.Numbers", workspace = 10 },
+  { app_id = "com.apple.Pages", workspace = 10 },
+]
+
+[keys]
+# AeroSpace fullscreen keeps the outer gaps, so sketchybar stays visible.
+"Alt + F" = "toggle_fullscreen_within_gaps"
+"Alt + Ctrl + F" = "toggle_window_floating"
+
+# Cmd-H and Cmd-Alt-H do nothing, so apps are never hidden (AeroSpace: cmd-h = []).
+"Meta + H" = { exec = "/usr/bin/true" }
+"Meta + Alt + H" = { exec = "/usr/bin/true" }
+
+"Alt + Tab" = "switch_to_last_workspace"
+# AeroSpace: move-workspace-to-monitor --wrap-around next. VG34VQL3A sits left of Odyssey G5.
+"Alt + Shift + Tab" = { move_workspace_to_display = { selector = "right", wrap_around = true } }
+
+# AeroSpace: layout tiles horizontal vertical / layout accordion horizontal vertical
+"Meta + Alt + Slash" = "toggle_orientation"
+"Meta + Alt + Comma" = "toggle_stack"
+
+# Modes
+"Alt + Shift + Semicolon" = { binding_mode = "service" }
+"Alt + Shift + Enter" = { binding_mode = "apps" }
+"Alt + Shift + R" = { binding_mode = "resize" }
+
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+
+"Alt + O" = { focus_display = "right" }
+"Alt + Y" = { focus_display = "left" }
+"Alt + I" = { focus_display = "up" }
+"Alt + U" = { focus_display = "down" }
+
+"Meta + Ctrl + H" = { move_node = "left" }
+"Meta + Ctrl + J" = { move_node = "down" }
+"Meta + Ctrl + K" = { move_node = "up" }
+"Meta + Ctrl + L" = { move_node = "right" }
+
+"Meta + Shift + H" = { join_window = "left" }
+"Meta + Shift + J" = { join_window = "down" }
+"Meta + Shift + K" = { join_window = "up" }
+"Meta + Shift + L" = { join_window = "right" }
+
+"Meta + 1" = { switch_to_workspace = 0 }
+"Meta + 2" = { switch_to_workspace = 1 }
+"Meta + 3" = { switch_to_workspace = 2 }
+"Meta + 4" = { switch_to_workspace = 3 }
+"Meta + 5" = { switch_to_workspace = 4 }
+"Meta + 6" = { switch_to_workspace = 5 }
+"Meta + 7" = { switch_to_workspace = 6 }
+"Meta + 8" = { switch_to_workspace = 7 }
+"Meta + 9" = { switch_to_workspace = 8 }
+"Meta + 0" = { switch_to_workspace = 9 }
+"Meta + Minus" = { switch_to_workspace = 10 }
+"Meta + Equal" = { switch_to_workspace = 11 }
+
+"Meta + Shift + 1" = { move_window_to_workspace = { workspace = 0, follow = true } }
+"Meta + Shift + 2" = { move_window_to_workspace = { workspace = 1, follow = true } }
+"Meta + Shift + 3" = { move_window_to_workspace = { workspace = 2, follow = true } }
+"Meta + Shift + 4" = { move_window_to_workspace = { workspace = 3, follow = true } }
+"Meta + Shift + 5" = { move_window_to_workspace = { workspace = 4, follow = true } }
+"Meta + Shift + 6" = { move_window_to_workspace = { workspace = 5, follow = true } }
+"Meta + Shift + 7" = { move_window_to_workspace = { workspace = 6, follow = true } }
+"Meta + Shift + 8" = { move_window_to_workspace = { workspace = 7, follow = true } }
+"Meta + Shift + 9" = { move_window_to_workspace = { workspace = 8, follow = true } }
+"Meta + Shift + 0" = { move_window_to_workspace = { workspace = 9, follow = true } }
+"Meta + Shift + Minus" = { move_window_to_workspace = { workspace = 10, follow = true } }
+"Meta + Shift + Equal" = { move_window_to_workspace = { workspace = 11, follow = true } }
+
+# Binding modes: keep them after every [keys] entry (a TOML table header ends [keys]).
+[binding_modes.resize]
+# rift resizes by its own step, not AeroSpace's 50 px.
+"H" = { resize_window_grow = "horizontal" }
+"L" = { resize_window_shrink = "horizontal" }
+"J" = { resize_window_grow = "vertical" }
+"K" = { resize_window_shrink = "vertical" }
+"Alt + Shift + Minus" = { resize_window_shrink = "smart" }
+"Alt + Shift + Equal" = { resize_window_grow = "smart" }
+"Escape" = { binding_mode = "default" }
+
+[binding_modes.service]
+"Escape" = ["reload_config", { binding_mode = "default" }]
+# AeroSpace flatten-workspace-tree has no rift command; balance evens the window sizes.
+"R" = ["balance", { binding_mode = "default" }]
+"F" = ["toggle_window_floating", { binding_mode = "default" }]
+
+[binding_modes.apps]
+"N" = [{ exec = ["/usr/bin/open", "-a", "/Applications/Notion.app"] }, { binding_mode = "default" }]
+"C" = [{ exec = ["/usr/bin/open", "-a", "/Applications/Notion Calendar.app"] }, { binding_mode = "default" }]
+"G" = [{ exec = ["/usr/bin/open", "-a", "/Applications/Ghostty.app"] }, { binding_mode = "default" }]
+"F" = [{ exec = ["/usr/bin/open", "-a", "/Applications/Firefox.app"] }, { binding_mode = "default" }]
+"M" = [{ exec = ["/usr/bin/open", "-a", "/System/Applications/Mail.app"] }, { binding_mode = "default" }]
+# Not in AeroSpace, where this mode had no way out but the five app keys.
+"Escape" = { binding_mode = "default" }

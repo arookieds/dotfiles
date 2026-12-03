@@ -70,7 +70,8 @@ $env.config.hooks.env_change.PWD ++= [{||
 }]
 
 source ~/.config/nushell/env.nu
-source ~/.config/nushell/atuin.nu
+# source ~/.config/nushell/atuin.nu
+source ~/.local/share/atuin/init.nu
 source ~/.cache/carapace/init.nu
 source ~/.zoxide.nu
 
