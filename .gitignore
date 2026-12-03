@@ -18,3 +18,12 @@ atuin/atuin-receipt.json
 
 # Python
 **/__pycache__/**
+
+# Logins and tool state that stay in ~/.config (only the config files are linked)
+gh/hosts.yml
+goose/chatgpt_codex/
+goose/*_oauth
+opencode/service.json
+containers/auth.json
+herdr/session.json
+herdr/sessions/

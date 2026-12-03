@@ -1,0 +1,40 @@
+onboarding = false
+
+[ui]
+status_indicators = "symbols"
+
+show_agent_labels_on_pane_borders = true
+agent_panel_sort = "spaces"
+[ui.toast]
+delivery = "system"
+
+[keys]
+# ── hyper layer (caps lock = ctrl+alt+shift+cmd) — mirrors zellij muscle memory ──
+focus_pane_left   = "ctrl+alt+shift+cmd+h"
+focus_pane_down   = "ctrl+alt+shift+cmd+j"
+focus_pane_up     = "ctrl+alt+shift+cmd+k"
+focus_pane_right  = "ctrl+alt+shift+cmd+l"
+split_vertical    = "ctrl+alt+shift+cmd+n"
+split_horizontal  = "ctrl+alt+shift+cmd+d"
+zoom              = "ctrl+alt+shift+cmd+f"
+move_tab_previous = "ctrl+alt+shift+cmd+i"
+move_tab_next     = "ctrl+alt+shift+cmd+o"
+new_tab           = "ctrl+alt+shift+cmd+t"
+switch_tab        = "ctrl+alt+shift+cmd+1..9"
+close_pane        = "ctrl+alt+shift+cmd+x"
+toggle_sidebar    = "ctrl+alt+shift+cmd+b"
+workspace_picker  = "ctrl+alt+shift+cmd+w"
+open_notification_target = "ctrl+alt+shift+cmd+a"
+detach            = "ctrl+alt+shift+cmd+q"
+# ── carried over from zellij toggles ──
+resize_mode       = "ctrl+alt+n"
+# ── direct Vim-style navigation (distinct from the Hyper pane-focus layer) ──
+previous_tab       = "ctrl+alt+h"
+next_tab           = "ctrl+alt+l"
+previous_workspace = "ctrl+alt+k"
+next_workspace     = "ctrl+alt+j"
+
+# Navigate overlay only: retain plain hjkl for list movement without
+# intercepting plain keys in Hermes panes.
+navigate_workspace_up   = "k"
+navigate_workspace_down = "j"
