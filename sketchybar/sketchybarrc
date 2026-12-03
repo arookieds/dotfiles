@@ -112,20 +112,24 @@ sketchybar --add item clock right \
            --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
            --subscribe battery system_woke power_source_change
 
-sketchybar --add event aerospace_workspace_change
+sketchybar --add event rift_workspace_changed
 
-for sid in $(aerospace list-workspaces --all); do
+# rift workspaces 1-12, as in ~/.config/rift/config.toml. rift counts them from 0.
+for sid in $(seq 1 12); do
     sketchybar --add item space.$sid left \
-        --subscribe space.$sid aerospace_workspace_change \
         --set space.$sid \
         background.color=0x44ffffff \
         background.corner_radius=5 \
         background.height=20 \
         background.drawing=off \
         label="$sid" \
-        click_script="aerospace workspace $sid" \
-        script="$CONFIG_DIR/plugins/aerospace.sh $sid"
+        click_script="/opt/homebrew/bin/rift-cli execute workspace switch $((sid - 1))"
 done
+
+# Hidden item that highlights the focused workspace whenever rift sends the event.
+sketchybar --add item rift_spaces left \
+    --set rift_spaces drawing=off updates=on script="$PLUGIN_DIR/rift.sh" \
+    --subscribe rift_spaces rift_workspace_changed
 
 ##### Force all scripts to run the first time (never do this in a script) #####
 sketchybar --update
