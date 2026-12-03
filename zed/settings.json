@@ -7,6 +7,34 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "agent_servers": {
+    "opencode": {
+      "type": "registry",
+    },
+  },
+  "project_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "hover_popover_enabled": true,
+  "hover_popover_delay": 0,
+  "colorize_brackets": true,
+  "completions": {
+    "words": "enabled",
+    "words_min_length": 2,
+  },
+  "prettier": {
+    "allowed": true,
+  },
+  "lsp": {
+    "ruff": { "settings": { "semantic_tokens": "none" } },
+  },
+  "format_on_save": "on",
   "languages": {
     "Python": {
       "code_actions_on_format": {
@@ -16,6 +44,16 @@
         "language_server": {
           "name": "ruff",
         },
+      },
+    },
+    "SQL": {
+      "wrap_guides": [80, 120, 180],
+      "soft_wrap": "bounded",
+      "preferred_line_length": 140,
+      "show_whitespaces": "none",
+      "indent_guides": {
+        "enabled": false,
+        "line_width": 1,
       },
     },
   },
@@ -28,7 +66,7 @@
     "line_width": 2,
   },
   "show_wrap_guides": true,
-  "auto_indent": true,
+  "auto_indent": "syntax_aware",
   "auto_indent_on_paste": true,
   "soft_wrap": "bounded",
   "inlay_hints": {
@@ -40,15 +78,30 @@
       "program": "nu",
     },
   },
+  "edit_predictions": {
+    "ollama": {
+      "max_output_tokens": 64,
+      "model": "codestral:22b",
+    },
+    "provider": "zed",
+    "mode": "eager",
+  },
   "agent": {
+    "default_model": {
+      "provider": "ollama",
+      "model": "codellama:34b",
+    },
     "agents_panel_dock": "right",
     "button": true,
     "commit_message_model": {
       "provider": "ollama",
-      "model": "codellama:7b",
+      "model": "codestral:22b",
+    },
+    "inline_assistant_model": {
+      "provider": "ollama",
+      "model": "codestral:22b",
     },
     "dock": "right",
-    "always_allow_tool_actions": false,
   },
   "minimap": {
     "display_in": "active_editor",
@@ -86,7 +139,7 @@
       "args": ["--allow-write", "~/dev/documentation"],
       "env": {},
     },
-    "fitby-mcp-postgres": {
+    "local-mcp-postgres": {
       "url": "http://localhost:5678/mcp",
       "headers": {},
       "settings": {},

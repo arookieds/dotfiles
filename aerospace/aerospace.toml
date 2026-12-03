@@ -80,11 +80,11 @@ run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'dbeaver'
-run = 'move-node-to-workspace 2'
+run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'dbgate'
-run = 'move-node-to-workspace 2'
+run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'antigravity'
@@ -174,6 +174,10 @@ if.app-name-regex-substring = 'mail'
 run = 'move-node-to-workspace 9'
 
 [[on-window-detected]]
+if.app-name-regex-substring = 'thunderbird'
+run = 'move-node-to-workspace 9'
+
+[[on-window-detected]]
 if.window-title-regex-substring = 'notion calendar'
 run = 'move-node-to-workspace 9'
 
@@ -185,6 +189,10 @@ run = 'move-node-to-workspace 9'
 [[on-window-detected]]
 if.app-name-regex-substring = 'comet'
 run = 'move-node-to-workspace 10'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'chrome'
+run = 'move-node-to-workspace 11'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'numbers'

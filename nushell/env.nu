@@ -111,3 +111,5 @@ carapace _carapace nushell | save --force ~/.cache/carapace/init.nu
 zoxide init nushell | save -f ~/.zoxide.nu
 
 source ~/.config/nushell/secrets.nu
+
+$env.CODEX_AUTH_PER_PROJECT_ACCOUNTS = "0"
